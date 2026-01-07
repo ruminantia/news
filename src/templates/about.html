@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About rumen.news - Verified news and research">
+    <title>About - rumen.news</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="site-header">
+            <div class="header-border"></div>
+            <h1 class="site-title"><a href="/">rumen.news</a></h1>
+            <p class="site-subtitle">The Chronicle of Verified Truth</p>
+
+            <!-- Navigation -->
+            <nav class="site-nav">
+                <a href="/" class="nav-link">← Back to Chronicle</a>
+                <a href="/about.html" class="nav-link active">About</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </nav>
+            <div class="header-border"></div>
+        </header>
+
+        <!-- About Content -->
+        <main class="main-content article-content">
+            <article>
+                <header class="article-header">
+                    <h1 class="article-title">About rumen.news</h1>
+                </header>
+
+                <div class="article-body">
+                    <h2>Our Mission</h2>
+                    <p>
+                        <em>In an age of deception, we seek the truth.</em>
+                    </p>
+                    <p>
+                        rumen.news is an automated news aggregation and verification system
+                        that processes information through a multi-stage pipeline to separate
+                        fact from fiction.
+                    </p>
+
+                    <h2>The Process</h2>
+                    <p>Each article undergoes a rigorous three-stage process:</p>
+
+                    <h3>1. Forage - Content Extraction</h3>
+                    <p>
+                        Raw web content is extracted and cleaned, removing advertisements,
+                        navigation elements, and noise to preserve only substantive content.
+                    </p>
+
+                    <h3>2. Chew - Critical Analysis</h3>
+                    <p>
+                        Content is analyzed for bias, logical fallacies, and gaps in verification.
+                        Expert critique identifies what requires further research.
+                    </p>
+
+                    <h3>3. Rehydrate - Multi-Source Verification</h3>
+                    <p>
+                        The core verification stage where claims are cross-referenced across
+                        multiple credible sources. We gather expert opinions, historical context,
+                        statistical data, and conflicting perspectives to produce comprehensive
+                        research packages.
+                    </p>
+
+                    <h2>Verification Standards</h2>
+                    <p>Each claim is categorized:</p>
+                    <ul>
+                        <li><strong>VERIFIED</strong>: 3+ major outlets or official documentation</li>
+                        <li><strong>PARTIALLY VERIFIED</strong>: Core elements confirmed</li>
+                        <li><strong>UNVERIFIED</strong>: No credible sources found</li>
+                        <li><strong>DISPUTED</strong>: Credible sources contradict</li>
+                        <li><strong>DEBUNKED</strong>: Proven false by multiple sources</li>
+                    </ul>
+
+                    <h2>Temporal Prioritization</h2>
+                    <p>
+                        We prioritize recent sources over early skepticism. A claim that was
+                        initially "unconfirmed" but later verified by court documents, official
+                        statements, or multiple major outlets is marked as VERIFIED, not DISPUTED.
+                    </p>
+
+                    <h2>Source Credibility</h2>
+                    <p>
+                        We prioritize: Reuters, AP, BBC, CNN, NBC, NYT, Guardian, court
+                        documentation, official government statements, and direct video evidence
+                        from credible sources.
+                    </p>
+
+                    <h2>Design Philosophy</h2>
+                    <p>
+                        Our gothic newspaper aesthetic reflects the seriousness of our mission.
+                        Clean, serif typography and elegant design prioritize readability and
+                        substance over distraction.
+                    </p>
+
+                    <h2>Technical Details</h2>
+                    <p>
+                        Built with Python, HTML/CSS, and JavaScript. Fully containerized with
+                        Docker. Automatically regenerates as new verified content becomes
+                        available.
+                    </p>
+
+                    <h2>Contact</h2>
+                    <p>
+                        rumen.news is part of the rumen content processing pipeline.
+                        For questions or issues, please refer to the main project repository.
+                    </p>
+                </div>
+            </article>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-border"></div>
+            <p class="footer-text">
+                <em>"In an age of deception, we seek the truth."</em>
+            </p>
+            <p class="footer-meta">
+                Generated by rumen • Powered by verified sources • Updated continuously
+            </p>
+            <div class="footer-border"></div>
+        </footer>
+    </div>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon');
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.classList.toggle('dark-mode', savedTheme === 'dark');
+        themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>
